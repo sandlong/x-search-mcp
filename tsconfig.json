@@ -16,6 +16,6 @@
   },
   "include": [
     "src/**/*.ts",
-    "worker-configuration.d.ts"
+    ".cloudflare/types/**/*.d.ts"
   ]
 }

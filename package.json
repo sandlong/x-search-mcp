@@ -5,11 +5,10 @@
   "description": "A Streamable HTTP MCP Worker around xAI's server-side x_search tool.",
   "type": "module",
   "scripts": {
-    "types": "wrangler types",
-    "typecheck": "npm run types && tsc -p tsconfig.json --noEmit",
-    "test": "XAI_BASE_URL=https://example.test/v1 XAI_MODEL=test XAI_API_KEY=test vitest run",
-    "build": "npm run typecheck",
-    "deploy": "wrangler deploy"
+    "dev": "cf dev",
+    "test": "XAI_BASE_URL=https://example.test/v1 XAI_MODEL=test XAI_API_KEY=test SECRET_PATH= vitest run",
+    "build": "cf build && tsc -p tsconfig.json --noEmit",
+    "deploy": "node scripts/deploy.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.0.0",
@@ -17,11 +16,12 @@
     "zod": "4.4.3"
   },
   "devDependencies": {
-    "@cloudflare/vitest-pool-workers": "0.22.0",
+    "@cloudflare/vite-plugin": "2.0.1",
+    "@cloudflare/vitest-plugin": "1.11.1",
     "@types/node": "^24.0.0",
+    "cf": "1.0.0",
     "typescript": "7.0.2",
     "vite": "8.2.0",
-    "vitest": "4.1.11",
-    "wrangler": "4.137.0"
+    "vitest": "4.1.11"
   }
 }
